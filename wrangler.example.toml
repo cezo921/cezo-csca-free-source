@@ -1,0 +1,23 @@
+name = "cezo-source-edition"
+main = "src/worker.mjs"
+compatibility_date = "2026-12-04"
+workers_dev = true
+preview_urls = false
+
+[vars]
+CEZO_REQUIRE_ACCOUNT = "true"
+CEZO_PRIVACY_ENFORCE = "true"
+
+[triggers]
+crons = ["*/5 * * * *"]
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*", "/", "/index.html", "/robots.txt", "/sitemap.xml", "/luyen-thi-csca*", "/thi-thu-csca*", "/giao-trinh-csca*", "/cam-nang-csca*", "/lich-thi-csca*", "/du-hoc-hoc-bong*", "/nguon-tai-lieu*", "/ho-so*", "/quan-tri*", "/dang-nhap*", "/dang-ky*", "/quyen-rieng-tu*", "/app.mjs", "/curriculum.mjs", "/library.mjs", "/flashcards.mjs"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "cezo-source-edition"
+database_id = "REPLACE_WITH_ACTUAL_DATABASE_ID"
+migrations_dir = "migrations"

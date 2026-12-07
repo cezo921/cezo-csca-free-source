@@ -1,8 +1,20 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { DatabaseSync } from 'node:sqlite';
+import { readdir, readFile, stat } from 'node:fs/promises';
 import { adapter, applyMigrations } from '../tools/local.mjs';
 import worker from '../src/worker.mjs';
+
+test('browser entry points can resolve every relative module',async ()=>{
+  const dir = new URL('../public/',import.meta.url);
+  for (const name of await readdir(dir)) {
+    if (!name.endsWith('.mjs')) continue;
+    const text = await readFile(new URL(name,dir),'utf8');
+    for (const [,path] of text.matchAll(/from ['"](\.\/.+?\.mjs)['"]/g)) {
+      assert.ok((await stat(new URL(path,dir))).isFile(),name+' imports '+path);
+    }
+  }
+});
 
 test('source-only distribution creates empty data tables and the API starts',async ()=>{
   const db = new DatabaseSync(':memory:');

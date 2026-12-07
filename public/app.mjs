@@ -52,36 +52,6 @@ ambientToggle.addEventListener('click',()=>{
 ambientToggle.hidden = false;
 
 initializeLocalization();
-const contactStatus = document.querySelector('.contact-status');
-for (const button of document.querySelectorAll('[data-copy-contact]')) {
-  const value = document.getElementById(button.dataset.copyContact);
-  button.addEventListener('click', async () => {
-    contactStatus.textContent = '';
-    try {
-      await navigator.clipboard.writeText(value.textContent.trim());
-      contactStatus.textContent = 'Đã sao chép.';
-    } catch {
-      const selection = window.getSelection();
-      const range = document.createRange();
-      range.selectNodeContents(value);
-      selection.removeAllRanges();
-      selection.addRange(range);
-      contactStatus.textContent = 'Nội dung đã được chọn. Hãy sao chép thủ công.';
-    }
-  });
-  button.hidden = false;
-}
-const wechatQr = document.querySelector('#wechat-qr-dialog');
-if (typeof wechatQr.showModal === 'function') {
-  const qrLink = document.querySelector('#wechat-qr-link');
-  qrLink.setAttribute('aria-haspopup','dialog');
-  qrLink.addEventListener('click',(event)=>{
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    wechatQr.showModal();
-  });
-}
-
 const menu = document.querySelector('#site-menu');
 const menuToggle = document.querySelector('#menu-toggle');
 const icon = (name) => `<svg class="icon" aria-hidden="true"><use href="#i-${name}"/></svg>`;
